@@ -1,0 +1,365 @@
+/* Variables CSS globales : polices, palettes et états des QCM */
+:root {
+  --font-futura: "Futura", "Century Gothic", "Tw Cen MT", sans-serif;
+  --bg-page: #f2f8fc;          /* Blanc bleuté très doux */
+  --surface-white: #ffffff;    /* Blanc pur pour les cartes */
+  --surface-tint: #e4f1f9;     /* Bleu pâle apaisant */
+  --ocean-deep: #154360;       /* Bleu profond lisible pour les titres */
+  --ocean-mid: #24648c;        /* Bleu océan doux pour accents */
+  --text-body: #233947;        /* Bleu-gris foncé, moins agressif que le noir pur */
+  --text-muted: #4d6b7d;       /* Bleu-gris secondaire */
+  --border-soft: #cfe3f0;      /* Bordure fine bleu clair */
+  --correct-bg: #dff2ec;       /* Vert d'eau doux pour bonne réponse */
+  --correct-border: #2e7d67;
+  --wrong-bg: #fbe9e7;         /* Rose-corail doux pour autre choix */
+  --wrong-border: #b85448;
+}
+
+/* Réinitialisation du modèle de boîte pour tous les éléments */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Styles de base du corps de page et dégradé de fond */
+body {
+  margin: 0;
+  font-family: var(--font-futura);
+  font-weight: 400;
+  font-size: 1.05rem;
+  line-height: 1.65;
+  color: var(--text-body);
+  background: linear-gradient(180deg, #e7f3fa 0%, var(--bg-page) 280px, var(--bg-page) 100%);
+}
+
+/* Hiérarchie typographique des titres principaux */
+h1,
+h2,
+h3 {
+  font-family: var(--font-futura);
+  font-weight: 700;
+  color: var(--ocean-deep);
+  margin-top: 0;
+}
+
+/* Bandeau supérieur du site */
+.site-header {
+  text-align: center;
+  padding: 3rem 1.25rem 2.25rem;
+  background-color: var(--surface-white);
+  border-bottom: 1px solid var(--border-soft);
+}
+
+/* Titre principal fluide selon la largeur d'écran */
+.site-title {
+  margin: 0 auto;
+  font-size: clamp(2.4rem, 5vw, 3.5rem);
+  letter-spacing: 0.04em;
+  color: var(--ocean-deep);
+}
+
+/* Sous-titre centré et limité en largeur */
+.site-subtitle {
+  margin: 0.6rem auto 0;
+  max-width: 36rem;
+  color: var(--text-muted);
+  font-size: 1rem;
+}
+
+/* Conteneur principal centré */
+.container {
+  max-width: 1020px;
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 4rem;
+}
+
+/* Pile verticale des fiches de requins */
+.sharks-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+/* Carte de présentation d'un requin (grille texte + média) */
+.shark-card {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  align-items: center;
+  gap: 1.75rem;
+  background-color: var(--surface-white);
+  border: 1px solid var(--border-soft);
+  border-radius: 16px;
+  padding: 1.5rem;
+}
+
+/* Inversion de l'ordre visuel pour les cartes paires */
+.shark-card--reverse .shark-text {
+  order: 2;
+}
+
+/* Déplacement du média à gauche sur les cartes inversées */
+.shark-card--reverse .shark-media {
+  order: 1;
+}
+
+/* Titre de chaque fiche requin */
+.shark-text h2 {
+  font-size: 1.5rem;
+  margin-bottom: 0.65rem;
+}
+
+/* Suppression de la marge basse par défaut des paragraphes de fiche */
+.shark-text p {
+  margin: 0;
+}
+
+/* Réinitialisation des marges du bloc image */
+.shark-media {
+  margin: 0;
+}
+
+/* Recadrage et arrondi des photos de requins */
+.shark-media img {
+  display: block;
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+  border-radius: 12px;
+  background-color: var(--surface-tint);
+}
+
+/* Séparation de la section QCM en bas de page */
+.quiz-section {
+  margin-top: 3.5rem;
+  padding-top: 2.5rem;
+  border-top: 1px solid var(--border-soft);
+}
+
+/* En-tête centré de la zone QCM */
+.quiz-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+/* Titre de la section QCM */
+.quiz-header h2 {
+  font-size: 1.85rem;
+  margin-bottom: 0.4rem;
+}
+
+/* Texte d'introduction du QCM */
+.quiz-header p {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+/* Grille adaptative des cartes de QCM */
+.quiz-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 1.25rem;
+}
+
+/* Carte individuelle d'un QCM */
+.qcm-card {
+  background-color: var(--surface-white);
+  border: 1px solid var(--border-soft);
+  border-radius: 14px;
+  padding: 1.35rem;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Titre de chaque carte QCM */
+.qcm-card h3 {
+  font-size: 1.15rem;
+  margin-bottom: 0.4rem;
+}
+
+/* Énoncé de la question */
+.qcm-question {
+  margin: 0 0 0.9rem;
+  font-weight: 500;
+}
+
+/* Disposition verticale des boutons de réponse */
+.qcm-options {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+/* Apparence par défaut d'un bouton de réponse */
+.qcm-btn {
+  text-align: left;
+  font-family: var(--font-futura);
+  font-size: 0.95rem;
+  line-height: 1.4;
+  padding: 0.65rem 0.85rem;
+  border-radius: 10px;
+  border: 1px solid var(--border-soft);
+  background-color: var(--bg-page);
+  color: var(--text-body);
+  cursor: pointer;
+}
+
+/* État de survol des boutons QCM */
+.qcm-btn:hover {
+  background-color: var(--surface-tint);
+  border-color: var(--ocean-mid);
+}
+
+/* Contour visible pour la navigation clavier */
+.qcm-btn:focus-visible {
+  outline: 2px solid var(--ocean-mid);
+  outline-offset: 2px;
+}
+
+/* Style appliqué à la bonne réponse */
+.qcm-btn.is-correct {
+  background-color: var(--correct-bg);
+  border-color: var(--correct-border);
+  color: var(--ocean-deep);
+}
+
+/* Style appliqué à un choix incorrect */
+.qcm-btn.is-wrong {
+  background-color: var(--wrong-bg);
+  border-color: var(--wrong-border);
+}
+
+/* Encadré d'anecdote (fun fact) affiché après clic */
+.qcm-feedback {
+  margin: 0.9rem 0 0;
+  padding: 0.75rem 0.9rem;
+  border-radius: 10px;
+  background-color: var(--surface-tint);
+  border-left: 3px solid var(--ocean-mid);
+  font-size: 0.95rem;
+}
+
+/* Carte conteneur du module comparateur de taille */
+.shark-widget {
+  background: var(--surface-white);
+  color: var(--text-body);
+  padding: 1.75rem;
+  border: 1px solid var(--border-soft);
+  border-radius: 16px;
+  max-width: 100%;
+  margin: 3rem auto 0;
+  box-shadow: 0 10px 25px rgba(21, 67, 96, 0.08);
+}
+
+/* Titre du comparateur */
+.shark-widget h3 {
+  font-size: 1.45rem;
+  margin-bottom: 0.4rem;
+  color: var(--ocean-deep);
+}
+
+/* Description du comparateur */
+.shark-widget > p {
+  margin: 0 0 1.25rem;
+  color: var(--text-muted);
+}
+
+/* Barre de boutons de sélection d'espèces */
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+/* Bouton de sélection d'espèce */
+.shark-btn {
+  background: var(--bg-page);
+  color: var(--ocean-deep);
+  border: 1px solid var(--border-soft);
+  padding: 0.55rem 0.95rem;
+  border-radius: 10px;
+  font-family: var(--font-futura);
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+
+/* Survol d'un bouton d'espèce */
+.shark-btn:hover {
+  background: var(--surface-tint);
+  border-color: var(--ocean-mid);
+}
+
+/* Espèce actuellement sélectionnée */
+.shark-btn.active {
+  background: var(--ocean-deep);
+  border-color: var(--ocean-deep);
+  color: var(--surface-white);
+  font-weight: 700;
+}
+
+/* Fond sombre de la scène de comparaison */
+.visual-stage {
+  background: #0b2545;
+  padding: 1.25rem;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* Ligne d'une entité (humain ou requin) et son libellé */
+.entity {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  font-size: 0.95rem;
+  color: var(--surface-white);
+}
+
+/* Barre horizontale animée selon la taille */
+.bar {
+  height: 22px;
+  border-radius: 6px;
+  transition: width 0.5s ease-out;
+}
+
+/* Couleur de la barre de référence humaine */
+.human-bar {
+  background: #9adaff;
+}
+
+/* Couleur de la barre dynamique du requin */
+.shark-bar {
+  background: #d5b6ff;
+}
+
+/* Encadré affichant le fait marquant de l'espèce sélectionnée */
+.fact-box {
+  margin: 1rem 0 0;
+  padding: 0.85rem 1rem;
+  background: var(--surface-tint);
+  border-left: 3px solid var(--ocean-mid);
+  border-radius: 0 10px 10px 0;
+  color: var(--text-body);
+  font-size: 0.95rem;
+}
+
+/* Adaptation mobile : empilement vertical et texte au-dessus de l'image */
+@media (max-width: 760px) {
+  .shark-card {
+    grid-template-columns: 1fr;
+    gap: 1.1rem;
+    padding: 1.15rem;
+  }
+
+  .shark-card--reverse .shark-text,
+  .shark-card--reverse .shark-media {
+    order: initial;
+  }
+
+  .shark-media img {
+    height: 210px;
+  }
+}

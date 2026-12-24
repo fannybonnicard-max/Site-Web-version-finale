@@ -1,0 +1,361 @@
+================================================================================
+LEXIQUE COMPLET DU PROJET BLAHAJ (HTML, CSS & JAVASCRIPT)
+================================================================================
+
+
+Ce document recense et explique en détail toutes les balises HTML, les
+propriétés CSS et les fonctions JavaScript utilisées dans le site.
+
+
+================================================================================
+PARTIE 1 : LEXIQUE DES BALISES ET ATTRIBUTS HTML (index.html)
+================================================================================
+
+--------------------------------------------------------------------------------
+
+1. STRUCTURE GÉNÉRALE ET MÉTADONNÉES
+
+--------------------------------------------------------------------------------
+
+1.1. <!DOCTYPE html>
+
+- Rôle : Indique au navigateur que le document utilise la norme HTML5 moderne.
+
+
+1.2. <html lang="fr">
+
+- Rôle : Balise racine qui englobe toute la page. L'attribut `lang="fr"` précise
+  que le contenu est en français (utile pour les lecteurs d'écran et Google).
+
+1.3. <head>
+
+- Rôle : Contient les informations techniques invisibles pour le visiteur
+  (titre de l'onglet, encodage, liens vers le CSS et le JavaScript).
+
+1.4. <meta charset="UTF-8" />
+
+- Rôle : Définit l'encodage UTF-8 pour afficher correctement les accents et
+  caractères spéciaux français.
+
+1.5. <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+- Rôle : Adapte la largeur de la page à la largeur réelle de l'écran (indispensable
+  pour l'affichage sur mobile et tablette).
+
+1.6. <title>
+
+- Rôle : Définit le titre affiché dans l'onglet du navigateur web.
+
+1.7. <link rel="stylesheet" href="style.css" />
+
+- Rôle : Relie le fichier HTML à la feuille de style externe `style.css`.
+
+1.8. <script src="js/app.js" defer></script>
+
+- Rôle : Relie le fichier JavaScript externe `js/app.js`. L'attribut `defer`
+  ordonne au navigateur d'attendre que tout le HTML soit lu avant d'exécuter le
+  script.
+
+1.9. <body>
+
+- Rôle : Contient l'ensemble des éléments visibles affichés à l'écran.
+
+--------------------------------------------------------------------------------
+
+2. BALISES DE STRUCTURE SÉMANTIQUE
+
+--------------------------------------------------------------------------------
+
+2.1. <header>
+
+- Rôle : Représente l'en-tête supérieur de la page (titre principal et
+  sous-titre).
+
+2.2. <main>
+
+- Rôle : Délimite le contenu principal et unique de la page.
+
+2.3. <section>
+
+- Rôle : Regroupe un bloc thématique cohérent (ex. : la liste des requins, la
+  zone des QCM, le comparateur de taille).
+
+2.4. <article>
+
+- Rôle : Représente une fiche autonome et réutilisable (ici, chaque fiche de
+  présentation d'une espèce de requin).
+
+2.5. <div>
+
+- Rôle : Conteneur générique sans sens particulier, utilisé pour organiser la
+  mise en page et regrouper des éléments afin de les styliser en CSS.
+
+--------------------------------------------------------------------------------
+3. TEXTES, MÉDIAS ET ÉLÉMENTS INTERACTIFS
+--------------------------------------------------------------------------------
+
+3.1. <h1>, <h2>, <h3>
+
+- Rôle : Titres hiérarchiques par ordre d'importance (`<h1>` pour le titre
+  principal du site, `<h2>` pour les sections et espèces, `<h3>` pour les cartes).
+
+3.2. <p>
+
+- Rôle : Définit un paragraphe de texte.
+
+3.3. <em> et <strong>
+
+- Rôle :
+
+  * `<em>` met en valeur un terme en italique (utilisé ici pour les noms
+    scientifiques latins des requins).
+  * `<strong>` met en évidence un texte important en gras (ex. : "Fun fact :").
+
+3.4. <span>
+
+- Rôle : Conteneur en ligne permettant d'isoler un court morceau de texte (ex. :
+  le libellé dynamique `id="shark-label"` sous la barre du comparateur).
+
+3.5. <img src="..." alt="..." />
+
+- Rôle : Affiche une image.
+  * `src` : Chemin d'accès vers le fichier image.
+  * `alt` : Texte alternatif décrivant l'image pour l'accessibilité.
+
+3.6. <button type="button">
+
+- Rôle : Crée un bouton cliquable. L'attribut `type="button"` empêche le bouton
+  de recharger la page comme le ferait un bouton de formulaire.
+
+--------------------------------------------------------------------------------
+4. ATTRIBUTS SPÉCIAUX UTILISÉS
+--------------------------------------------------------------------------------
+
+4.1. class="..." et id="..."
+
+- Rôle :
+  * `class` : Étiquette réutilisable sur plusieurs éléments pour leur appliquer
+    le même style CSS ou les cibler en groupe en JavaScript.
+  * `id` : Identifiant unique sur toute la page permettant de cibler un élément
+    précis.
+
+4.2. data-* (data-answer, data-choice, data-name, data-size, data-info)
+
+- Rôle : Attributs personnalisés permettant de stocker des données directement
+  dans le HTML pour que le JavaScript puisse les lire facilement via `.dataset`.
+
+4.3. hidden
+
+- Rôle : Attribut booléen HTML5 qui masque complètement un élément tant que le
+  JavaScript ne le repasse pas à `false`.
+
+4.4. aria-label et aria-labelledby
+
+- Rôle : Attributs d'accessibilité donnant un intitulé clair aux sections pour
+  les technologies d'assistance (lecteurs d'écran).
+
+================================================================================
+PARTIE 2 : LEXIQUE DES PROPRIÉTÉS ET CONCEPTS CSS (style.css)
+================================================================================
+
+--------------------------------------------------------------------------------
+1. VARIABLES, SÉLECTEURS ET MODÈLE DE BOÎTE
+--------------------------------------------------------------------------------
+
+1.1. :root et --nom-variable / var(--nom-variable)
+
+- Rôle : `:root` cible la racine du document pour y stocker des variables CSS
+  (couleurs, polices) réutilisables partout grâce à la fonction `var()`.
+
+1.2. *, *::before, *::after { box-sizing: border-box; }
+
+- Rôle : Applique à tous les éléments et pseudo-éléments un calcul de taille où
+  les marges internes (`padding`) et bordures (`border`) sont comprises dans la
+  largeur/hauteur totale définie.
+
+1.3. @media (max-width: 760px) { ... }
+
+- Rôle : Règle adaptative (Media Query) qui applique des styles spécifiques
+  uniquement lorsque la largeur de l'écran est inférieure ou égale à 760 pixels
+  (smartphones et petites tablettes).
+
+--------------------------------------------------------------------------------
+2. MISE EN PAGE (FLEXBOX ET CSS GRID)
+--------------------------------------------------------------------------------
+
+2.1. display: flex / flex-direction / flex-wrap / gap
+
+- Rôle : Active le mode Flexbox pour aligner des éléments sur un axe :
+  * `flex-direction: column` : empile les éléments verticalement.
+  * `flex-wrap: wrap` : autorise le retour à la ligne si la place manque.
+  * `gap` : définit l'espacement régulier entre chaque élément enfant.
+
+2.2. display: grid / grid-template-columns / align-items / order
+
+- Rôle : Active le système de grille bidimensionnelle :
+  * `grid-template-columns: 1.15fr 0.85fr` : divise l'espace en deux colonnes
+    proportionnelles (`fr` = fraction d'espace disponible).
+  * `repeat(auto-fit, minmax(290px, 1fr))` : crée automatiquement autant de
+    colonnes de 290 px minimum que la largeur de l'écran le permet.
+  * `align-items: center` : centre verticalement les éléments dans la grille.
+  * `order` : modifie l'ordre visuel d'affichage sans toucher au code HTML.
+
+--------------------------------------------------------------------------------
+3. DIMENSIONS, ESPACEMENTS ET BORDURES
+--------------------------------------------------------------------------------
+
+3.1. width / height / max-width
+
+- Rôle : Définissent respectivement la largeur, la hauteur et la largeur
+  maximale autorisée d'un bloc.
+
+3.2. margin et padding
+
+- Rôle :
+  * `margin` : marge extérieure autour d'un élément (`margin: 0 auto` permet de
+    centrer horizontalement un bloc ayant une largeur définie).
+  * `padding` : marge intérieure entre le bord d'un bloc et son contenu.
+
+3.3. border / border-left / border-bottom / border-radius / outline
+
+- Rôle :
+  * `border` : trace une bordure autour du bloc (épaisseur, style, couleur).
+  * `border-radius` : arrondit les coins d'un élément.
+  * `outline` et `outline-offset` : dessinent un contour extérieur lors de la
+    navigation au clavier (`:focus-visible`) sans décaler la mise en page.
+
+--------------------------------------------------------------------------------
+4. TYPOGRAPHIE ET COULEURS
+--------------------------------------------------------------------------------
+
+4.1. font-family / font-size / font-weight / line-height / letter-spacing / text-align
+
+- Rôle :
+  * `font-family` : définit la police de caractères et ses polices de secours.
+  * `font-size` : taille du texte. La fonction `clamp(min, idéal, max)` adapte
+    automatiquement la taille selon la largeur de l'écran (`vw`).
+  * `font-weight` : graisse du texte (`400` = normal, `700` = gras).
+  * `line-height` : hauteur de ligne pour aérer la lecture.
+  * `letter-spacing` : espacement entre les lettres.
+  * `text-align` : alignement horizontal du texte (`center`, `left`).
+
+4.2. color / background-color / background: linear-gradient(...)
+
+- Rôle :
+  * `color` : couleur du texte.
+  * `background-color` : couleur de fond unie.
+  * `linear-gradient(...)` : crée un dégradé progressif de couleurs en arrière-plan.
+
+--------------------------------------------------------------------------------
+5. IMAGES, OMBRES ET ANIMATIONS
+--------------------------------------------------------------------------------
+
+5.1. object-fit: cover
+
+- Rôle : Permet à une image de remplir entièrement son cadre (240 px de haut)
+  en recadrant proprement les bords sans jamais étirer ni déformer la photo.
+
+5.2. box-shadow
+
+- Rôle : Ajoute une ombre portée douce sous une carte (`décalage-X décalage-Y
+  flou couleur rgba`).
+
+5.3. cursor: pointer
+
+- Rôle : Transforme le curseur de la souris en main cliquable au survol des
+  boutons.
+
+5.4. transition
+
+- Rôle : Anime en douceur le changement d'une propriété CSS (ex. : la largeur
+  `width` des barres du comparateur sur `0.5s` avec décélération `ease-out`).
+
+================================================================================
+PARTIE 3 : LEXIQUE DES FONCTIONS ET MÉTHODES JAVASCRIPT (js/app.js)
+================================================================================
+
+--------------------------------------------------------------------------------
+1. SÉLECTION D'ÉLÉMENTS DANS LA PAGE (DOM)
+--------------------------------------------------------------------------------
+
+1.1. document.querySelectorAll(selecteur) / element.querySelectorAll(selecteur)
+
+- Rôle : Recherche et retourne tous les éléments HTML qui correspondent au
+  sélecteur CSS indiqué (par exemple `".qcm-card"` ou `".shark-btn"`).
+- Type de retour : Une liste d'éléments (`NodeList`) parcourable avec
+  `.forEach()`.
+
+1.2. element.querySelector(selecteur)
+
+- Rôle : Recherche et retourne uniquement le PREMIER élément enfant qui
+  correspond au sélecteur CSS donné (ou `null` s'il n'existe pas).
+
+1.3. document.getElementById(id)
+
+- Rôle : Recherche un élément unique dans toute la page grâce à son attribut
+  `id` (sans le symbole `#`).
+
+--------------------------------------------------------------------------------
+2. BOUCLES ET GESTION DES ÉVÉNEMENTS
+--------------------------------------------------------------------------------
+
+2.1. .forEach(fonctionDeRappel)
+
+- Rôle : Parcourt une liste d'éléments du premier au dernier et exécute une
+  action sur chacun d'eux.
+
+2.2. element.addEventListener(typeEvenement, fonctionAExecuter)
+
+- Rôle : Met un élément HTML "sur écoute" d'une action précise de l'utilisateur
+  (ici `"click"`) et déclenche une fonction dès que l'événement se produit.
+
+--------------------------------------------------------------------------------
+3. MANIPULATION DES CLASSES CSS
+--------------------------------------------------------------------------------
+
+3.1. element.classList.add("classe-1", "classe-2")
+
+- Rôle : Ajoute une ou plusieurs classes CSS à un élément HTML sans effacer
+  celles qu'il possède déjà.
+
+3.2. element.classList.remove("classe-1", "classe-2")
+- Rôle : Retire une ou plusieurs classes CSS d'un élément HTML.
+
+--------------------------------------------------------------------------------
+4. CONVERSION DE DONNÉES, MATHÉMATIQUES ET TEXTE
+--------------------------------------------------------------------------------
+
+4.1. parseFloat(chaineDeCaracteres)
+
+- Rôle : Convertit une chaîne de texte (comme `"3.7"` lue depuis `data-size`) en
+  un véritable nombre décimal utilisable dans des calculs.
+
+4.2. Math.max(valeur1, valeur2)
+
+- Rôle : Compare plusieurs nombres et retourne le plus grand d'entre eux (sert
+  ici à garantir une largeur minimale de `1.5 %` pour les petits requins).
+
+4.3. nombre.toFixed(nombreDecimales)
+
+- Rôle : Formate un nombre en texte avec un nombre fixe de chiffres après la
+  virgule (`5` devient `"5.00"`).
+
+4.4. chaine.replace(texteAChercher, texteDeRemplacement)
+
+- Rôle : Remplace une portion de texte par une autre dans une chaîne de
+  caractères (remplace le point `"."` par une virgule `","`).
+
+--------------------------------------------------------------------------------
+5. FONCTIONS PERSONNALISÉES DU PROJET
+--------------------------------------------------------------------------------
+
+5.1. initSharkComparator() (Fonction auto-exécutée / IIFE)
+
+- Rôle : Encapsule tout le code du comparateur de taille et s'exécute
+  immédiatement au chargement du script afin d'isoler ses variables internes.
+
+5.2. updateShark(btn)
+
+- Rôle : Met à jour le bouton actif, lit les attributs `data-*` du requin
+  sélectionné, recalcule la largeur de la barre violette et actualise le texte
+  de la légende ainsi que l'anecdote explicative.
